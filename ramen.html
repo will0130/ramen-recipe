@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Gyukotsu Beef Ramen Recipe</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 20px; }
+        input { margin-bottom: 20px; }
+        .ingredient { margin-bottom: 5px; }
+        
+        /* Login Styles */
+        #login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        #login-container h2 { text-align: center; margin-bottom: 20px; }
+        #login-container input { 
+            width: 100%; 
+            padding: 10px; 
+            margin-bottom: 15px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        #login-container button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #login-container button:hover { background-color: #45a049; }
+        .error { color: red; text-align: center; margin-top: 10px; }
+        .hidden { display: none; }
+        
+        /* Admin Controls */
+        #admin-panel {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 2px solid #4CAF50;
+        }
+        #admin-panel h3 { margin-top: 0; color: #4CAF50; }
+        #admin-panel button {
+            margin: 5px;
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #admin-panel button:hover { background-color: #45a049; }
+        #admin-panel button.logout { background-color: #f44336; }
+        #admin-panel button.logout:hover { background-color: #da190b; }
+        .edit-mode { background-color: #fff3cd; padding: 5px; }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-container">
+        <h2>🍜 Ramen Recipe Login</h2>
+        <input type="text" id="username" placeholder="Username" />
+        <input type="password" id="password" placeholder="Password" />
+        <button onclick="login()">Login</button>
+        <div id="error-message" class="error"></div>
+    </div>
+
+    <!-- Main Content (hidden until login) -->
+    <div id="main-content" class="hidden">
+        <!-- Admin Panel -->
+        <div id="admin-panel" class="hidden">
+            <h3>👨‍💼 Admin Controls</h3>
+            <button onclick="toggleEditMode()">Enable Edit Mode</button>
+            <button onclick="exportRecipe()">Export Recipe</button>
+            <button onclick="resetRecipe()">Reset to Default</button>
+            <button class="logout" onclick="logout()">Logout</button>
+            <p id="admin-status"></p>
+        </div>
+
+        <h1>Gyukotsu Beef Ramen Recipe (Commercial Scale)</h1>
+    <label for="servings">Number of Servings:</label>
+    <input type="number" id="servings" value="50" min="1">
+    
+    <h2>Ingredients</h2>
+<h3>Gyukotsu Broth</h3>
+<ul>
+<li class="ingredient"><span data-original="20">20</span> lb beef neck bones</li>
+<li class="ingredient"><span data-original="15">15</span> lb beef marrow bones</li>
+<li class="ingredient"><span data-original="5">5</span>  whole heads of garlic (halved)</li>
+<li class="ingredient"><span data-original="15">15</span>  green onions</li>
+<li class="ingredient"><span data-original="2.5">2.5</span>  onions (peeled and halved)</li>
+<li class="ingredient"><span data-original="5">5</span>  inch knob of ginger (sliced)</li>
+</ul>
+<h3>Tare (Seasoning Base)</h3>
+<ul>
+<li class="ingredient"><span data-original="3">3</span> cups mirin</li>
+<li class="ingredient"><span data-original="3">3</span> cups sake</li>
+<li class="ingredient"><span data-original="6">6</span> cups soy sauce</li>
+<li class="ingredient"><span data-original="6">6</span> cups water</li>
+<li class="ingredient"><span data-original="0.25">0.25</span> cup dashi powder</li>
+<li class="ingredient"><span data-original="0.25">0.25</span> cup salt</li>
+<li class="ingredient"><span data-original="0.25">0.25</span> cup chicken powder</li>
+</ul>
+<h3>Ramen Eggs</h3>
+<ul>
+<li class="ingredient"><span data-original="50">50</span>  eggs</li>
+<li class="ingredient"><span data-original="6">6</span> cups soy sauce (marinade)</li>
+<li class="ingredient"><span data-original="6">6</span> cups mirin (marinade)</li>
+<li class="ingredient"><span data-original="6">6</span> cups sake (marinade)</li>
+<li class="ingredient"><span data-original="6">6</span> cups water (marinade)</li>
+</ul>
+<h3>Noodles and Toppings</h3>
+<ul>
+<li class="ingredient"><span data-original="50">50</span>  portions fresh ramen noodles</li>
+<li class="ingredient"><span data-original="50">50</span>  thin slices ribeye or beef</li>
+<li class="ingredient"><span data-original="25">25</span>  bunches asparagus</li>
+<li class="ingredient"><span data-original="25">25</span>  bunches green onions</li>
+</ul>
+
+    <h2>Instructions</h2>
+    <ol>
+<li>Prep Bones (Day 1, Morning): Soak the beef bones in cold water for 12 hours to remove blood and impurities for a clearer broth. Drain and rinse.</li>
+<li>Blanch Bones (Day 1, Evening): In large stock pots, cover bones with water and bring to a boil. Blanch for 15-20 minutes, skimming scum. Drain, rinse bones thoroughly, and clean pots.</li>
+<li>Start Broth (Day 1, Evening): Return cleaned bones to pots, cover with fresh water (1-2 inches above bones). Bring to a rolling boil, then reduce to a low simmer. Cover and simmer overnight (12-18 hours).</li>
+<li>Add Aromatics (Day 2, Morning): In the last 1-2 hours of simmering, add the garlic, green onions, onions, and ginger.</li>
+<li>Prepare Eggs (Day 2, Morning): Boil eggs in batches for 6 minutes 15 seconds. Shock in ice water, peel, and marinate in the soy-mirin-sake-water mixture.</li>
+<li>Make Tare (Day 2, Afternoon): In a large pot, heat mirin and sake for 5 minutes. Add soy sauce, water, dashi powder, salt, and chicken powder; simmer another 5 minutes. Cool and store.</li>
+<li>Strain and Store Broth (Day 2, Afternoon): Strain broth through fine mesh sieves. Cool rapidly, then refrigerate or freeze.</li>
+<li>Prep Toppings (As Needed): Sear ribeye slices, blanch asparagus, slice green onions.</li>
+<li>Assembly (Per Order): Boil noodles for 2 minutes. In each bowl, add 2-3 tbsp tare and 300-400ml hot broth. Add noodles, top with beef, egg halves, asparagus, green onions, nori.</li>
+
+    </ol>
+    </div>
+    
+    <script>
+        // Authentication
+        const ADMIN_USERNAME = 'admin';
+        const ADMIN_PASSWORD = '1234';
+        let isLoggedIn = false;
+        let isAdmin = false;
+        let editMode = false;
+        
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+            
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                isLoggedIn = true;
+                isAdmin = true;
+                document.getElementById('login-container').classList.add('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+                errorMessage.textContent = '';
+            } else {
+                errorMessage.textContent = 'Invalid username or password';
+            }
+        }
+        
+        function logout() {
+            isLoggedIn = false;
+            isAdmin = false;
+            editMode = false;
+            document.getElementById('login-container').classList.remove('hidden');
+            document.getElementById('main-content').classList.add('hidden');
+            document.getElementById('admin-panel').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('error-message').textContent = '';
+        }
+        
+        // Admin Controls
+        function toggleEditMode() {
+            if (!isAdmin) return;
+            editMode = !editMode;
+            const status = document.getElementById('admin-status');
+            
+            if (editMode) {
+                status.textContent = '✏️ Edit mode enabled - Click any text to edit';
+                status.style.color = '#ff9800';
+                makeEditable();
+            } else {
+                status.textContent = '✓ Edit mode disabled';
+                status.style.color = '#4CAF50';
+                makeNonEditable();
+            }
+        }
+        
+        function makeEditable() {
+            const editableElements = document.querySelectorAll('#main-content h1, #main-content h2, #main-content h3, #main-content li, #main-content p');
+            editableElements.forEach(el => {
+                if (!el.closest('#admin-panel')) {
+                    el.contentEditable = true;
+                    el.classList.add('edit-mode');
+                }
+            });
+        }
+        
+        function makeNonEditable() {
+            const editableElements = document.querySelectorAll('#main-content h1, #main-content h2, #main-content h3, #main-content li, #main-content p');
+            editableElements.forEach(el => {
+                el.contentEditable = false;
+                el.classList.remove('edit-mode');
+            });
+        }
+        
+        function exportRecipe() {
+            if (!isAdmin) return;
+            const content = document.getElementById('main-content').innerHTML;
+            const blob = new Blob([content], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ramen-recipe-export.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            alert('Recipe exported successfully!');
+        }
+        
+        function resetRecipe() {
+            if (!isAdmin) return;
+            if (confirm('Are you sure you want to reset the recipe to default values?')) {
+                location.reload();
+            }
+        }
+        
+        // Allow login with Enter key
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !isLoggedIn) {
+                login();
+            }
+        });
+        
+        // Recipe Scaling Functionality
+        const baseServings = 50;
+        const servingsInput = document.getElementById('servings');
+        const amounts = document.querySelectorAll('[data-original]');
+        
+        servingsInput.addEventListener('input', () => {
+            const newServings = parseInt(servingsInput.value) || 1;
+            const scale = newServings / baseServings;
+            
+            amounts.forEach(span => {
+                const original = parseFloat(span.dataset.original);
+                const scaled = (original * scale).toFixed(2);
+                span.textContent = scaled;
+            });
+        });
+    </script>
+</body>
+</html>
